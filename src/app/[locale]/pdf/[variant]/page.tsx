@@ -31,6 +31,7 @@ export default async function PdfResumePage({ params }: PdfResumePageProps) {
 
     return (
         <ResumeSections
+            editorialPrint={locale === "en" || locale === "pt-br"}
             pageCount={definition.pages}
             resume={definition.resume}
             showProfilePhoto={definition.includePhoto}

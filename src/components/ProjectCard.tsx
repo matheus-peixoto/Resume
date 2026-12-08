@@ -1,4 +1,5 @@
 import type { Project } from "@/types/resume";
+import { AchievementList } from "./AchievementList";
 
 interface ProjectCardProps {
     project: Project;
@@ -14,10 +15,13 @@ export function ProjectCard({ project }: ProjectCardProps) {
                 <p className="mt-1 text-pretty text-xs text-body print:mt-0.5 print:text-[9px] print:leading-tight">
                     {project.description}
                 </p>
+                {project.achievements && <AchievementList items={project.achievements} />}
             </div>
-            <p className="mt-2 text-xs leading-relaxed text-muted print:mt-0.5 print:text-[8px] print:leading-snug">
-                {project.techStack.join(" · ")}
-            </p>
+            {project.techStack.length > 0 && (
+                <p className="mt-2 text-xs leading-relaxed text-muted print:mt-0.5 print:text-[8px] print:leading-snug">
+                    {project.techStack.join(" · ")}
+                </p>
+            )}
         </article>
     );
 }

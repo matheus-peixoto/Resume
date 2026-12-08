@@ -11,7 +11,7 @@ export function Skills({ resume }: ResumeProp) {
                     <li className="inline whitespace-nowrap" key={skill}>
                         {skill}
                         {index < resume.skills.length - 1 && (
-                            <span className="whitespace-normal text-muted" aria-hidden="true">{"\u00a0· "}</span>
+                            <span className="whitespace-normal text-muted" aria-hidden="true">{"\u00a0·\u00a0"}</span>
                         )}
                     </li>
                 ))}
