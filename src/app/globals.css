@@ -52,6 +52,11 @@
     margin: var(--pdf-page-margin);
 }
 
+@page editorial-resume {
+    size: A4;
+    margin: 13mm;
+}
+
 @media print {
     :root {
         --bg: 100% 0 0;
@@ -76,7 +81,7 @@
         max-width: none !important;
     }
 
-    .resume-sheet[data-page-count="1"] {
+    .resume-document:not(.resume-document--editorial) .resume-sheet[data-page-count="1"] {
         min-height: var(--pdf-layout-height);
         justify-content: flex-start;
     }
@@ -85,7 +90,7 @@
         display: block;
     }
 
-    .resume-sheet[data-page-count="2"] .resume-page {
+    .resume-document:not(.resume-document--editorial) .resume-sheet[data-page-count="2"] .resume-page {
         display: flex;
         width: 100%;
         height: var(--pdf-layout-height);
@@ -98,56 +103,150 @@
         break-after: page;
     }
 
-    .resume-sheet[data-page-count="2"] .resume-page:last-child {
+    .resume-document:not(.resume-document--editorial) .resume-sheet[data-page-count="2"] .resume-page:last-child {
         break-after: auto;
     }
 
-    .resume-sheet[data-page-count] .resume-section {
+    .resume-document:not(.resume-document--editorial) .resume-sheet[data-page-count] .resume-section {
         flex-grow: var(--spacing-slots, 1);
     }
 
-    .resume-sheet[data-page-count] .section-content,
-    .resume-sheet[data-page-count] .work-list,
-    .resume-sheet[data-page-count] .education-list,
-    .resume-sheet[data-page-count] .projects-grid {
+    .resume-document:not(.resume-document--editorial) .resume-sheet[data-page-count] .section-content,
+    .resume-document:not(.resume-document--editorial) .resume-sheet[data-page-count] .work-list,
+    .resume-document:not(.resume-document--editorial) .resume-sheet[data-page-count] .education-list,
+    .resume-document:not(.resume-document--editorial) .resume-sheet[data-page-count] .projects-grid {
         flex: 1 1 auto;
     }
 
-    .resume-sheet[data-page-count] .work-list,
-    .resume-sheet[data-page-count] .education-list {
+    .resume-document:not(.resume-document--editorial) .resume-sheet[data-page-count] .work-list,
+    .resume-document:not(.resume-document--editorial) .resume-sheet[data-page-count] .education-list {
         display: flex;
         flex-direction: column;
         justify-content: space-between;
     }
 
-    .resume-sheet[data-page-count] .work-entry {
+    .resume-document:not(.resume-document--editorial) .resume-sheet[data-page-count] .work-entry {
         display: flex;
         flex-grow: var(--spacing-slots, 1);
         flex-direction: column;
     }
 
-    .resume-sheet[data-page-count] .work-entry-content {
+    .resume-document:not(.resume-document--editorial) .resume-sheet[data-page-count] .work-entry-content {
         display: flex;
         flex: 1 1 auto;
         flex-direction: column;
         justify-content: flex-start;
     }
 
-    .resume-sheet[data-page-count] .work-entry-content > .nested-list-root {
+    .resume-document:not(.resume-document--editorial) .resume-sheet[data-page-count] .work-entry-content > .nested-list-root {
         display: flex;
         flex: 1 1 auto;
     }
 
-    .resume-sheet[data-page-count] .nested-list-root > li,
-    .resume-sheet[data-page-count] .nested-list-root > li > .nested-list {
+    .resume-document:not(.resume-document--editorial) .resume-sheet[data-page-count] .nested-list-root > li,
+    .resume-document:not(.resume-document--editorial) .resume-sheet[data-page-count] .nested-list-root > li > .nested-list {
         display: flex;
         flex: 1 1 auto;
         flex-direction: column;
         justify-content: space-around;
     }
 
-    .resume-sheet[data-page-count] .projects-grid {
+    .resume-document:not(.resume-document--editorial) .resume-sheet[data-page-count] .projects-grid {
         align-content: space-around;
+    }
+
+    body:has(.resume-document--editorial) {
+        page: editorial-resume;
+    }
+
+    .resume-document--editorial {
+        overflow: visible;
+        font-family: var(--font-geist-sans), Arial, sans-serif;
+        font-variant-ligatures: none;
+        --cv-body-size: 10.5pt;
+        --cv-line-height: 1.28;
+        --cv-section-gap: 10pt;
+        --cv-item-gap: 3pt;
+    }
+
+    .resume-document--editorial .resume-sheet {
+        display: block;
+    }
+
+    .resume-document--editorial .resume-sheet[data-page-count="2"] {
+        --cv-body-size: 11pt;
+        --cv-section-gap: 14pt;
+        --cv-item-gap: 5pt;
+    }
+
+    .resume-document--editorial .resume-page + .resume-page {
+        break-before: page;
+    }
+
+    .resume-document--editorial :is(.resume-sheet, .resume-page) > * + :not(.resume-page) {
+        margin-top: var(--cv-section-gap);
+    }
+
+    .resume-document--editorial :is(p, li, h4) {
+        font-size: var(--cv-body-size);
+        line-height: var(--cv-line-height);
+    }
+
+    .resume-document--editorial header h1 {
+        font-family: inherit;
+        font-size: 24pt;
+        font-weight: 700;
+        line-height: 1.1;
+    }
+
+    .resume-document--editorial header > div > p:first-of-type {
+        font-size: 11pt;
+        font-weight: 600;
+    }
+
+    .resume-document--editorial :is(header a, .work-entry > div > span, .education-entry > div > span) {
+        font-size: 9pt;
+    }
+
+    .resume-document--editorial .resume-section-heading {
+        border-bottom: 0.5pt solid #aaa;
+        padding-bottom: 2pt;
+        font-size: 11pt;
+        font-weight: 700;
+        line-height: 1.2;
+        text-transform: none;
+    }
+
+    .resume-document--editorial h3 {
+        font-size: 11pt;
+        font-weight: 650;
+        line-height: 1.2;
+    }
+
+    .resume-document--editorial .work-list > .work-entry + .work-entry {
+        margin-top: 8pt;
+    }
+
+    .resume-document--editorial .achievement-list {
+        margin-top: var(--cv-item-gap);
+        padding-left: 13pt;
+    }
+
+    .resume-document--editorial .achievement-list li + li {
+        margin-top: var(--cv-item-gap);
+    }
+
+    .resume-document--editorial .achievement-list li {
+        break-inside: avoid;
+    }
+
+    .resume-document--editorial .projects-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .resume-document--editorial .project-card > p {
+        font-size: 9pt;
+        margin-top: 4pt;
     }
 
     .work-entry,

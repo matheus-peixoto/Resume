@@ -1,5 +1,6 @@
 import "./globals.css";
 import { GeistMono } from "geist/font/mono";
+import { GeistSans } from "geist/font/sans";
 import localFont from "next/font/local";
 
 const geistPixelSquare = localFont({
@@ -15,7 +16,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${GeistMono.variable} ${geistPixelSquare.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${GeistMono.variable} ${GeistSans.variable} ${geistPixelSquare.variable}`} suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
