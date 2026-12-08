@@ -1,80 +1,67 @@
-import type { Resume } from "@/types/resume";
-import { RESUMEEN } from "./ResumeEN";
+import type { BulletList, Resume } from "@/types/resume";
+import { RESUMEEN1 } from "./ResumeEN1";
+
+const [novibet, megaMamute, techEleven] = RESUMEEN1.jobs;
+
+export const NOVIBET_ACHIEVEMENTS: BulletList[] = [
+    {
+        name: "Distributed statistics processing",
+        children: [
+            "Owned the move from a single continuous worker to hourly Quartz.NET batches. Used conditional MongoDB updates to let Kubernetes pods claim work concurrently.",
+            "Made interrupted work recoverable with expiring leases and checked claim ownership before writing results. Added end-of-day reconciliation to revisit outstanding statistics.",
+        ].map(name => ({ name, children: [] })),
+    },
+    {
+        name: "Shared libraries and observability",
+        children: [
+            "Standardized database and application metrics through a shared package adopted by five services. Used Prometheus and Grafana to monitor p95 latency.",
+            "Designed a NuGet abstraction over Confluent.Kafka so service teams could reuse consumer setup, dependency injection and batch handling.",
+        ].map(name => ({ name, children: [] })),
+    },
+    {
+        name: "Rankings and badges",
+        children: [
+            "Built scheduled weekly scoring in C# over MongoDB posts. Cached the leaderboard as JSON in Redis and used a version-aware Bloom filter to skip unnecessary badge eligibility lookups.",
+            "Automated seasonal badge activation and expiry, with bounded retries and failure alerts for scheduled jobs.",
+        ].map(name => ({ name, children: [] })),
+    },
+    {
+        name: "Production reliability",
+        children: [
+            "Traced monitoring memory pressure to high-cardinality metrics after route changes put user IDs into labels. Proposed the remediation that teammates implemented.",
+            "Resolved MongoDB connection-pool exhaustion by reusing a singleton MongoClient. Removed redundant indexes created at startup to avoid extra work on writes.",
+        ].map(name => ({ name, children: [] })),
+    },
+];
 
 export const RESUMEEN2: Resume = {
-    ...RESUMEEN,
-    educations: RESUMEEN.educations.map((education) => ({
-        ...education,
-        descriptionParagraphs: null,
-    })),
+    ...RESUMEEN1,
+    summary: "Software Engineer with 5+ years of experience designing and delivering scalable backend systems using C# and .NET. Experienced in leading technical initiatives, designing distributed architectures, and building shared solutions adopted across engineering teams. Strong focus on system reliability, performance optimization, and end-to-end technical ownership.",
     jobs: [
         {
-            ...RESUMEEN.jobs[0],
-            bulletList: [
-                {
-                    name: "Responsibilities and Achievements",
-                    children: [
-                        {
-                            name: "E-commerce Integrations",
-                            children: [
-                                { name: "Developed and improved integrations with major marketplaces such as Amazon, Mercado Livre, and Shopee.", children: [] },
-                                { name: "Developed unit and integration tests and applied design patterns and principles.", children: [] },
-                            ],
-                        },
-                        {
-                            name: "Dropshipping Platform",
-                            children: [
-                                { name: "Developed, documented, and maintained a proprietary dropshipping platform from start to finish.", children: [] },
-                                { name: "Acted as the lead developer for both the back-end and front-end, following Clean Architecture and MVC standards.", children: [] },
-                                { name: "Designed the database structure, created REST APIs with OAuth and JWT, and built a supplier portal.", children: [] },
-                            ],
-                        },
-                        {
-                            name: "General Internal Projects",
-                            children: [
-                                { name: "Analyzed and implemented solutions based on requirements from various company departments.", children: [] },
-                                { name: "Developed internal automation tools using Selenium, spreadsheets, .NET Core, React, and Razor.", children: [] },
-                            ],
-                        },
-                        {
-                            name: "Documentation",
-                            children: [
-                                { name: "Documented APIs with Swagger and created detailed product and order workflows.", children: [] },
-                            ],
-                        },
-                    ],
-                },
-            ],
+            ...novibet,
+            bulletList: NOVIBET_ACHIEVEMENTS.flatMap(({ children }) => children),
         },
         {
-            ...RESUMEEN.jobs[1],
+            ...megaMamute,
             bulletList: [
-                {
-                    name: "Responsibilities and Achievements",
-                    children: [
-                        { name: "Developed reporting tools for exporting data to spreadsheets.", children: [] },
-                        { name: "Created reports using SQL Server and Firebird with Views and Procedures.", children: [] },
-                        { name: "Developed a call order control tool for coordination between teams.", children: [] },
-                        { name: "Translated user requirements into technical specifications for ERP implementation.", children: [] },
-                    ],
-                },
-            ],
+                "Led delivery of a dropshipping platform from supplier requirements to deployment. Designed the SQL Server schema and authenticated .NET APIs, and built a portal for suppliers without API integration.",
+                "Set up AWS staging and production environments and automated tax validation in SQL Server.",
+                "Integrated marketplace order and fulfillment flows and maintained connections to Amazon, Mercado Livre and other channels.",
+            ].map(name => ({ name, children: [] })),
         },
+        techEleven,
     ],
-    skills: [
-        "Amazon Web Services", "System Architecture", "C#", ".NET", "ASP.NET Core",
-        "ASP.NET Framework", "Clean Architecture", "Design Patterns", "SQL Server",
-        "React", "Razor", "RabbitMQ", "React Native", "Microservices", "Docker",
-        "Kubernetes", "Database Modeling", "Unit Tests", "Integration Tests", "Requirements Analysis",
-    ],
-    projects: [
-        { title: "Dropshipping", techStack: ["Backend", "Frontend", "REST API", ".NET Core", "SQL"], description: "Dropshipping sales project for MegaMamute suppliers focused on furniture." },
-        { title: "Mercado Livre", techStack: ["Backend", "ASP.NET Framework", "SQL", "REST API"], description: "Maintained the integration with Mercado Livre and improved product fulfillment." },
-        { title: "Riachuelo and ZoomBuscapé - Mosaico", techStack: ["Backend", "ASP.NET Framework", "Webhook", "SQL", "REST API"], description: "Integrated Riachuelo and ZoomBuscapé marketplaces from start to finish." },
-        { title: "Monolithic to Microservices", techStack: ["Backend", ".NET Core", "RabbitMQ"], description: "Contributed to ongoing migration of monolithic architecture to microservices." },
-        { title: "Mega Romaneio", techStack: ["Mobile", "React Native"], description: "Mobile project for delivery manifest control." },
-        { title: "Resume", techStack: ["Personal Project", "React"], description: "Personal project for building a minimalist resume considering ATS and TA evaluations." },
-    ],
+    projects: [{
+        ...RESUMEEN1.projects![0],
+        achievements: [
+            "Re-architected billing across six plans with Supabase Edge Functions and PostgreSQL. Implemented AbacatePay card and Pix checkout, quoted plan changes and entitlement transitions. Verified signed webhooks and reconciled provider events with payment state.",
+            "Hardened tenant isolation by reviewing SECURITY DEFINER RPCs and applying least-privilege grants. Consolidated row-level security policies, indexed priority foreign keys and added cross-user authorization tests.",
+            "Set up self-hosted Supabase for development with Docker Compose, Caddy and Nginx. Verified that the production-compatible schema could be rebuilt in isolation and contributed to GitHub Actions delivery workflows.",
+            "Implemented test-backed projections for recurring transactions and installments, including overrides, reversals and invoice timing.",
+        ],
+    }],
+    skills: [...RESUMEEN1.skills, "Quartz.NET", "TypeScript / Supabase", "GitHub Actions"],
 };
 
 export default RESUMEEN2;
