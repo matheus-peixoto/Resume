@@ -76,6 +76,7 @@ export interface Job {
 }
 
 export interface Project {
+    achievements?: string[];
     description: string;
     techStack: string[];
     title: string;

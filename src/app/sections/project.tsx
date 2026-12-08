@@ -12,7 +12,7 @@ export function Project({ resume }: ResumeProp) {
             style={getSpacingStyle(1 + Math.ceil(projects.length / 3))}
         >
             <SectionHeading title={resume.sectionTitles.projects} />
-            <div className="projects-grid grid grid-cols-1 gap-x-6 gap-y-8 md:grid-cols-2 lg:grid-cols-3 print:grid-cols-3 print:gap-4">
+            <div className={`projects-grid grid grid-cols-1 gap-x-6 gap-y-8 ${projects.length > 1 ? "md:grid-cols-2 lg:grid-cols-3 print:grid-cols-3 print:gap-4" : ""}`}>
                 {projects.map((project) => (
                     <ProjectCard key={project.title} project={project} />
                 ))}
