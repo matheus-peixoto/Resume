@@ -1,250 +1,45 @@
 import type { Resume } from "@/types/resume";
-import { COMMAND_MENU_PTBR } from "./CommandMenuPTBR";
+import { NOVIBET_ACHIEVEMENTS, RESUMEPTBR2 } from "./ResumePTBR2";
+
+const [novibet, megaMamute, techEleven] = RESUMEPTBR2.jobs;
+const meiaConta = RESUMEPTBR2.projects![0];
 
 export const RESUMEPTBR: Resume = {
-  resumeLanguage: "Português",
-  commandMenu: COMMAND_MENU_PTBR,
-  name: "Matheus Peixoto Silva",
-  location: "São Paulo, SP, Brasil",
-  locationLink: "https://google.com/maps/?q=S%C3%A3o%20Paulo%2C%20S%C3%A3o%20Paulo%2C%20Brazil",
-  shortDescription:
-    "Desenvolvedor na MegaMamute focado na excelência técnica e evolução contínua do negócio.",
-  summary:
-    "Analista desenvolvedor com 4 anos de experiência, especializado em transformar ideias em soluções robustas, confiáveis e escaláveis com .NET, C# e ASP.NET.",
-  ownerImgUrl: "https://avatars.githubusercontent.com/u/58491359",
-  contact: {
-    email: "matheuspeixoto100@gmail.com",
-    phone: "+55 (11)99280-6535",
-    socials: [
-      {
-        name: "LinkedIn",
-        url: "https://www.linkedin.com/in/matheus-peixoto-silva/"
-      },
-      {
-        name: "GitHub",
-        url: "https://github.com/matheus-peixoto/"
-      }
+    ...RESUMEPTBR2,
+    summary: "Atuo como engenheiro de software backend com C# e .NET, da arquitetura à operação em produção. Na Novibet, redesenhei o processamento de estatísticas para distribuir a carga entre instâncias e desenvolvi uma biblioteca de monitoramento adotada por cinco serviços. Na MegaMamute, liderei a entrega de uma plataforma de dropshipping, dos requisitos dos fornecedores ao deploy na AWS.",
+    sectionTitles: { ...RESUMEPTBR2.sectionTitles, about: "Sobre" },
+    jobs: [
+        {
+            ...novibet,
+            bulletList: [
+                ...NOVIBET_ACHIEVEMENTS,
+                { name: "Ferramentas para desenvolvimento", children: [
+                    { name: "Coloquei Kafka, MongoDB e Redis em contêineres para que a equipe pudesse rodar as dependências dos serviços localmente.", children: [] },
+                ] },
+            ],
+        },
+        {
+            ...megaMamute,
+            bulletList: [
+                ...(megaMamute.bulletList ?? []),
+                { name: "Contribuí para a migração de um monólito para microsserviços com .NET Core e RabbitMQ. Criei ferramentas internas para processar planilhas, gerar relatórios e automatizar tarefas.", children: [] },
+            ],
+        },
+        {
+            ...techEleven,
+            coreDescription: "Transformei requisitos operacionais em funcionalidades de ERP e automatizei relatórios com ASP.NET Framework. Criei views e stored procedures em SQL Server e Firebird para exportação de dados.",
+        },
     ],
-  },
-  sectionTitles: {
-    about: "Sobre",
-    workExperience: "Experiência Profissional",
-    education: "Formação",
-    skills: "Habilidades Técnicas",
-    projects: "Projetos Relevantes"
-  },
-  educations: [
-    {
-      fullSchoolName: null,
-      school: "Fatec Zona Sul – Dom Paulo Evaristo Arns",
-      degree: "Análise e Desenvolvimento de Sistemas",
-      descriptionParagraphs: [
-        "Graduado em Análise e Desenvolvimento de Sistemas, desenvolvi competências em modelagem e gerenciamento de bancos de dados, elaboração de documentação técnica, análise de requisitos, além de sólida compreensão de lógica de programação e estrutura de dados."
-      ],
-      start: "2019",
-      end: "2022",
-    }
-  ],
-  jobs: [
-    {
-      company: "MegaMamute",
-      link: "https://www.megamamute.com.br/",
-      title: "Analista Desenvolvedor",
-      start: "2021",
-      end: "Atual",
-      coreDescription: "Na MegaMamute, uma empresa focada em vendas online, desempenhei um papel essencial no desenvolvimento de integrações com grandes e-commerces do Brasil, desenvolvimento de sistema dropshipping, além de manutenção e evolução de sistemas internos.",
-      bulletList: [
-        {
-          name: "Responsabilidades e Realizações",
-          children: [
-          {
-            name: "Integrações com e-commerces",
-            children: [
-              {
-                name: "Desenvolvi e aperfeiçoei integrações com grandes marketplaces como Mercado Livre, Amazon e Riachuelo.",
-                children: []
-              },
-              {
-                name: "Desenvolvi testes unitários e de integração e apliquei design patterns e design principles.",
-                children: []
-              }
-            ]
-          },
-          {
-            name: "Plataforma de dropshipping",
-            children: [
-              {
-                name: "Desenvolvi, documentei e realizei manutenção do início ao fim de uma plataforma própria de dropshipping.",
-                children: []
-              },
-              {
-                name: "Fui desenvolvedor principal tanto no back-end quanto no front-end seguindo padrões Clean Architecture e MVC.",
-                children: []
-              },
-              {
-                name: "Modelei a estrutura do banco de dados, criei APIs REST robustas e seguras com OAuth e JWT e implementei o front-end para fornecedores que não usariam de integração via API.",
-                children: []
-              },
-              {
-                name: "Configurei ambientes de homologação e produção utilizando AWS (S3, EC2, Route 53, RDS e Elastic Beanstalk).",
-                children: []
-              },
-              {
-                name: "Implementei procedures para automação de validações fiscais e melhorias de performance no banco de dados com criação de índices.",
-                children: []
-              }
-            ]
-          },
-          {
-            name: "Projetos internos gerais",
-            children: [
-              {
-                name: "Analisei e implementei soluções com base em requisitos de diversos setores da empresa.",
-                children: []
-              },
-              {
-                name: "Desenvolvi ferramentas internas para automações com Selenium, cadastro de informações via planilhas, geração de gráficos e relatórios utilizando .Net Core, React e Razor.",
-                children: []
-              }
-            ]
-          },
-          {
-            name: "Documentação",
-            children: [
-              {
-                name: "Documentei APIs com Swagger e criei fluxos detalhados para gestão de produtos e pedidos.",
-                children: []
-              }
-            ]
-          }
-          ]
-        }
-      ]
-    },
-    {
-      company: "TechEleven.",
-      link: null,
-      title: "Desenvolvedor .Net",
-      start: "2021",
-      end: "2021",
-      coreDescription: "Como desenvolvedor .Net na Tech Eleven, uma start-up voltada a soluções tecnológicas e in-house software, participei no desenvolvimento de funcionalidades e aprimoramentos do ERP interno",
-      bulletList: [
-        {
-          name: "Responsabilidades e Realizações",
-          children: [
-            {
-              name: "Desenvolvi ferramentas de relatórios que exportam os dados em planilha.",
-              children: [],
-            },
-            {
-              name: "Criei relatórios com SQL Server e Firebird, utilizando Views e Procedures para ERP.",
-              children: [],
-            },
-            {
-              name: "Desenvolvi ferramenta de controle de ordem de chamado entre equipes para.",
-              children: [],
-            },
-            {
-              name: "Traduzi demandas dos usuários em especificações técnicas para implementação no sistema ERP.",
-              children: [],
-            },
-            {
-              name: "Implementei automações de tarefas operacionais utilizando Asp .Net Framework.",
-              children: [],
-            }
-          ]
-        }
-      ]
-    }
-  ],
-  skills: [
-    "Amazon Web Services",
-    "Arquitetura de sistemas",
-    "C#",
-    ".Net",
-    "Asp .Net Core",
-    "Asp .Net Framework",
-    "Clean Architecture",
-    "Design Patterns",
-    "Sql Server",
-    "React",
-    "Razor",
-    "RabbitMQ",
-    "React Native",
-    "Microsserviços",
-    "Docker",
-    "Kubernetes",
-    "Modelagem de banco",
-    "Testes Unitários",
-    "Testes de Integração",
-    "Análise de Requisitos"
-  ],
-  projects: [
-    {
-      "title": "Dropshipping",
-      "techStack": [
-        "Backend",
-        "Frontend",
-        "REST API",
-        ".Net Core",
-        "Redis",
-        "SQL"
-      ],
-      "description":
-        "Projeto dropshipping de vendas da Megamamute para fornecedores com foco em móveis."
-    },
-    {
-      "title": "Mercado Livre",
-      "techStack": [
-        "Backend",
-        "Asp .Net Framework",
-        "SQL",
-        "REST API"
-      ],
-      "description":
-        "Manutenção da integração ao Mercado Livre e aprimoramento do modo fulfillment de produtos."
-    },
-    {
-      "title": "Riachuelo e ZoomBuscapé - Mosaico",
-      "techStack": [
-        "Backend",
-        "Asp .Net Framework",
-        "Webhook",
-        "SQL",
-        "REST API"
-      ],
-      "description":
-        "Integração dos marketplaces ao Riachuelo e ZoomBuscapé do início ao fim."
-    },
-    {
-      "title": "Monolítico para Microsserviços",
-      "techStack": [
-        "Backend",
-        ".NET Core",
-        "RabbitMQ"
-      ],
-      "description":
-        "Contribuí para a migração em andamento de arquitetura monolítica para microsserviços."
-    },
-    {
-      "title": "Mega Romaneio",
-      "techStack": [
-        "Mobile",
-        "React Native"
-      ],
-      "description":
-        "Projeto mobile para controle de romaneio"
-    },
-    {
-      "title": "Resume",
-      "techStack": [
-        "Projeto pessoal",
-        "React"
-      ],
-      "description":
-        "Projeto pessoal destinado a montagem de currículo minimalista que leva em consideração avaliações ATS e TAs."
-    }
-  ]
-} as const;
+    projects: [{
+        ...meiaConta,
+        achievements: [
+            "Redesenhei o ciclo de cobrança de seis planos, da cotação na mudança de plano ao pagamento por cartão ou Pix, cancelamento e atualização de acesso. Adicionei verificação da assinatura dos webhooks do AbacatePay e reconciliação entre os eventos do provedor e o estado interno dos pagamentos.",
+            "Auditei RPCs SECURITY DEFINER e reduzi privilégios no PostgreSQL. Consolidei políticas de acesso por linha e indexei chaves estrangeiras prioritárias. Usei testes entre contas para verificar o isolamento de dados.",
+            "Implantei um ambiente próprio de desenvolvimento com Supabase, Docker Compose, Caddy e Nginx. Reconstruí o esquema em ambiente isolado e aprimorei os fluxos de entrega no GitHub Actions e a documentação de migrações.",
+            "Desenvolvi projeções para lançamentos recorrentes e parcelados, com testes para mudanças de data, estornos e contabilização em faturas.",
+        ],
+        techStack: ["React", "TypeScript", "Supabase", "PostgreSQL", "AbacatePay", "Docker Compose"],
+    }],
+};
 
 export default RESUMEPTBR;

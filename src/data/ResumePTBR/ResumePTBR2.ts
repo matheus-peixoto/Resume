@@ -1,80 +1,63 @@
-import type { Resume } from "@/types/resume";
-import { RESUMEPTBR } from "./ResumePTBR";
+import type { BulletList, Resume } from "@/types/resume";
+import { RESUMEPTBR1 } from "./ResumePTBR1";
+
+const [novibet, megaMamute, techEleven] = RESUMEPTBR1.jobs;
+
+export const NOVIBET_ACHIEVEMENTS: BulletList[] = [
+    {
+        name: "Processamento distribuído de estatísticas",
+        children: [
+            "Liderei a migração de um worker contínuo para lotes executados a cada hora com Quartz.NET. Usei atualizações condicionais no MongoDB para distribuir tarefas entre pods Kubernetes.",
+            "Usei concessões temporárias para recuperar tarefas interrompidas e verifiquei qual instância detinha a tarefa antes de gravar resultados. Adicionei uma reconciliação no fim do dia para revisar pendências.",
+        ].map(name => ({ name, children: [] })),
+    },
+    {
+        name: "Bibliotecas compartilhadas e observabilidade",
+        children: [
+            "Padronizei métricas de banco de dados e aplicação em uma biblioteca adotada por cinco serviços. Usei Prometheus e Grafana para acompanhar a latência p95.",
+            "Projetei um pacote NuGet sobre Confluent.Kafka para reaproveitar a configuração de consumidores, a injeção de dependências e o processamento em lotes.",
+        ].map(name => ({ name, children: [] })),
+    },
+    {
+        name: "Rankings e distintivos",
+        children: [
+            "Implementei a pontuação semanal em C# sobre publicações no MongoDB. Armazenei o ranking em JSON no Redis e usei um filtro de Bloom versionado para evitar consultas desnecessárias de elegibilidade.",
+            "Automatizei a ativação e expiração de distintivos sazonais, com limites de retentativa e alertas de falha nas tarefas agendadas.",
+        ].map(name => ({ name, children: [] })),
+    },
+    {
+        name: "Confiabilidade em produção",
+        children: [
+            "Identifiquei que mudanças nas rotas incluíam IDs de usuários nos rótulos das métricas, elevando a cardinalidade e o consumo de memória do monitoramento. Propus a correção que a equipe implementou.",
+            "Resolvi o esgotamento do pool do MongoDB ao reutilizar uma instância de MongoClient. Removi índices redundantes criados na inicialização para evitar custo adicional nas escritas.",
+        ].map(name => ({ name, children: [] })),
+    },
+];
 
 export const RESUMEPTBR2: Resume = {
-    ...RESUMEPTBR,
-    educations: RESUMEPTBR.educations.map((education) => ({
-        ...education,
-        descriptionParagraphs: null,
-    })),
+    ...RESUMEPTBR1,
     jobs: [
+        { ...novibet, bulletList: NOVIBET_ACHIEVEMENTS.flatMap(({ children }) => children) },
         {
-            ...RESUMEPTBR.jobs[0],
+            ...megaMamute,
             bulletList: [
-                {
-                    name: "Responsabilidades e Realizações",
-                    children: [
-                        {
-                            name: "Integrações com e-commerces",
-                            children: [
-                                { name: "Desenvolvi e aperfeiçoei integrações com grandes marketplaces como Mercado Livre, Amazon e Riachuelo.", children: [] },
-                                { name: "Desenvolvi testes unitários e de integração e apliquei design patterns e design principles.", children: [] },
-                            ],
-                        },
-                        {
-                            name: "Plataforma de dropshipping",
-                            children: [
-                                { name: "Desenvolvi, documentei e mantive uma plataforma própria de dropshipping.", children: [] },
-                                { name: "Atuei como desenvolvedor principal no back-end e front-end seguindo Clean Architecture e MVC.", children: [] },
-                                { name: "Modelei o banco de dados, criei APIs REST com OAuth e JWT e implementei um portal de fornecedores.", children: [] },
-                            ],
-                        },
-                        {
-                            name: "Projetos internos",
-                            children: [
-                                { name: "Analisei e implementei soluções com base em requisitos de diversos setores.", children: [] },
-                                { name: "Desenvolvi automações com Selenium, planilhas, .NET Core, React e Razor.", children: [] },
-                            ],
-                        },
-                        {
-                            name: "Documentação",
-                            children: [
-                                { name: "Documentei APIs com Swagger e criei fluxos de produtos e pedidos.", children: [] },
-                            ],
-                        },
-                    ],
-                },
-            ],
+                "Liderei a entrega da plataforma de dropshipping, dos requisitos ao deploy. Modelei o banco SQL Server, desenvolvi APIs .NET autenticadas e criei um portal para fornecedores sem integração via API.",
+                "Configurei os ambientes de homologação e produção na AWS e automatizei validações fiscais com SQL Server.",
+                "Integrei os fluxos de pedidos e expedição com marketplaces como Amazon e Mercado Livre.",
+            ].map(name => ({ name, children: [] })),
         },
-        {
-            ...RESUMEPTBR.jobs[1],
-            bulletList: [
-                {
-                    name: "Responsabilidades e Realizações",
-                    children: [
-                        { name: "Desenvolvi ferramentas de relatórios com exportação para planilhas.", children: [] },
-                        { name: "Criei relatórios com SQL Server e Firebird utilizando Views e Procedures.", children: [] },
-                        { name: "Desenvolvi ferramenta de controle de ordens de chamado entre equipes.", children: [] },
-                        { name: "Traduzi demandas dos usuários em especificações técnicas para o ERP.", children: [] },
-                    ],
-                },
-            ],
-        },
+        techEleven,
     ],
-    skills: [
-        "Amazon Web Services", "Arquitetura de sistemas", "C#", ".NET", "ASP.NET Core",
-        "ASP.NET Framework", "Clean Architecture", "Design Patterns", "SQL Server",
-        "React", "Razor", "RabbitMQ", "React Native", "Microsserviços", "Docker",
-        "Kubernetes", "Modelagem de banco", "Testes Unitários", "Testes de Integração", "Análise de Requisitos",
-    ],
-    projects: [
-        { title: "Dropshipping", techStack: ["Backend", "Frontend", "REST API", ".NET Core", "Redis", "SQL"], description: "Projeto de dropshipping para fornecedores da MegaMamute com foco em móveis." },
-        { title: "Mercado Livre", techStack: ["Backend", "ASP.NET Framework", "SQL", "REST API"], description: "Manutenção da integração com o Mercado Livre e aprimoramento do fulfillment." },
-        { title: "Riachuelo e ZoomBuscapé - Mosaico", techStack: ["Backend", "ASP.NET Framework", "Webhook", "SQL", "REST API"], description: "Integração dos marketplaces Riachuelo e ZoomBuscapé do início ao fim." },
-        { title: "Monolítico para Microsserviços", techStack: ["Backend", ".NET Core", "RabbitMQ"], description: "Contribuí para a migração de arquitetura monolítica para microsserviços." },
-        { title: "Mega Romaneio", techStack: ["Mobile", "React Native"], description: "Projeto mobile para controle de romaneio." },
-        { title: "Resume", techStack: ["Projeto pessoal", "React"], description: "Projeto de currículo minimalista considerando avaliações ATS e TA." },
-    ],
+    projects: [{
+        ...RESUMEPTBR1.projects![0],
+        achievements: [
+            "Redesenhei a cobrança de seis planos com Supabase Edge Functions e PostgreSQL. Implementei pagamentos por cartão e Pix via AbacatePay, mudanças de plano com cotação, regras de acesso e reconciliação de pagamentos com webhooks assinados.",
+            "Reforcei o isolamento entre contas com revisão de RPCs SECURITY DEFINER, permissões de menor privilégio, consolidação de políticas de segurança por linha (RLS), índices para chaves estrangeiras prioritárias e testes de acesso entre usuários.",
+            "Configurei o Supabase em ambiente próprio de desenvolvimento com Docker Compose, Caddy e Nginx. Validei a reconstrução isolada do esquema de produção e contribuí para os fluxos de entrega no GitHub Actions.",
+            "Implementei projeções de lançamentos recorrentes e parcelados, com testes para alterações em ocorrências, estornos e datas de fatura.",
+        ],
+    }],
+    skills: [...RESUMEPTBR1.skills, "Quartz.NET", "TypeScript / Supabase", "GitHub Actions"],
 };
 
 export default RESUMEPTBR2;
