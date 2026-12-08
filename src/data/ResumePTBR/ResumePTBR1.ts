@@ -7,8 +7,8 @@ export const RESUMEPTBR1: Resume = {
     name: "Matheus Peixoto Silva",
     location: "São Paulo, SP, Brasil",
     locationLink: "https://google.com/maps/?q=S%C3%A3o%20Paulo%2C%20SP%2C%20Brasil",
-    shortDescription: "Engenheiro de Software Backend .NET",
-    summary: "Engenheiro de software .NET com atuação do desenho à entrega de projetos de backend. Desenvolvo sistemas distribuídos e ferramentas compartilhadas entre serviços e investigo problemas de desempenho e confiabilidade em produção.",
+    shortDescription: "Engenheiro de Software Back-end .NET",
+    summary: "Engenheiro de software com mais de 5 anos de experiência no desenvolvimento de sistemas back-end com C# e .NET. Lidero iniciativas de arquitetura distribuída e crio ferramentas compartilhadas para melhorar a confiabilidade e o desempenho das aplicações.",
     ownerImgUrl: "https://avatars.githubusercontent.com/u/58491359",
     contact: {
         email: "matheuspeixoto100@gmail.com",
@@ -28,27 +28,27 @@ export const RESUMEPTBR1: Resume = {
     jobs: [
         {
             company: "Novibet", title: "Engenheiro de Software", link: "https://www.novibet.com/",
-            start: "Fev/2025 (início)", end: "",
+            start: "fev/2025", end: "",
             coreDescription: "",
             bulletList: [
-                "Liderei a reformulação do processamento de estatísticas. Substituí um único worker por lotes agendados em vários pods Kubernetes, com recuperação de tarefas interrompidas via MongoDB.",
-                "Criei uma biblioteca de observabilidade adotada por cinco serviços, padronizando o monitoramento de bancos de dados e aplicações com Prometheus e Grafana.",
-                "Projetei uma biblioteca .NET distribuída via NuGet para padronizar o consumo de eventos Kafka e o processamento em lotes.",
-                "Entreguei rankings semanais e automatizei a verificação de elegibilidade a distintivos com C# e Redis, evitando recalcular o ranking a cada consulta.",
-                "Resolvi o esgotamento do pool de conexões do MongoDB ao reutilizar um cliente e removi índices redundantes que oneravam as escritas.",
+                "Liderei a reformulação do processamento de estatísticas, substituindo um único worker por lotes executados em paralelo em pods Kubernetes. Usei o MongoDB para recuperar tarefas interrompidas.",
+                "Criei uma biblioteca de observabilidade adotada por cinco serviços, padronizando métricas de desempenho de bancos de dados e aplicações com Prometheus e Grafana.",
+                "Projetei uma biblioteca .NET disponibilizada como pacote NuGet para padronizar o consumo de eventos Kafka e o processamento em lotes.",
+                "Desenvolvi rankings semanais em C# com cache no Redis e reduzi consultas desnecessárias de elegibilidade para selos.",
+                "Resolvi o esgotamento do pool de conexões do MongoDB ao reutilizar um único cliente e removi índices redundantes que aumentavam o custo das escritas.",
             ].map(name => ({ name, children: [] })),
         },
         {
             company: "MegaMamute", title: "Desenvolvedor de Software", link: "https://www.megamamute.com.br/",
-            start: "Jun/2021", end: "Jan/2025",
+            start: "jun/2021", end: "jan/2025",
             coreDescription: "",
             bulletList: [
-                "Liderei a entrega de uma plataforma de dropshipping, do levantamento de requisitos ao deploy na AWS, com modelagem em SQL Server, APIs .NET autenticadas e portal para fornecedores.",
+                "Liderei a entrega de uma plataforma de dropshipping, dos requisitos à implantação na AWS, com modelagem em SQL Server, APIs .NET autenticadas e portal para fornecedores.",
                 "Implementei integrações para sincronizar produtos e pedidos com Amazon, Mercado Livre e Shopee.",
             ].map(name => ({ name, children: [] })),
         },
         {
-            company: "TechEleven", title: "Desenvolvedor .NET", link: null, start: "Mar/2021", end: "Jun/2021",
+            company: "TechEleven", title: "Desenvolvedor .NET", link: null, start: "mar/2021", end: "jun/2021",
             coreDescription: "Desenvolvi funcionalidades de ERP em ASP.NET e relatórios com exportação para planilhas usando SQL Server e Firebird.",
             bulletList: null,
         },
@@ -57,8 +57,8 @@ export const RESUMEPTBR1: Resume = {
         title: "MeiaConta",
         description: "Aplicação de finanças pessoais e familiares",
         achievements: [
-            "Redesenhei o sistema de assinaturas de seis planos, incluindo pagamentos, mudanças de plano e regras de acesso com Supabase, PostgreSQL e AbacatePay.",
-            "Reforcei o isolamento de dados entre contas com políticas de acesso por linha no PostgreSQL, permissões de menor privilégio e testes automatizados de acesso entre usuários.",
+            "Redesenhei o sistema de assinaturas e pagamentos para seis planos, com cartão e Pix via AbacatePay, mudanças de plano e reconciliação de pagamentos no Supabase e PostgreSQL.",
+            "Reforcei o isolamento de dados entre contas com segurança em nível de linha (RLS) no PostgreSQL, controles de acesso baseados no menor privilégio e testes automatizados de autorização.",
         ],
         techStack: [],
     }],
